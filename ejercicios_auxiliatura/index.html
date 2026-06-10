@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicios</title>
+</head>
+<body>
+
+  <!-- ================= EJERCICIO 1 ================= -->
+  <h2>Ejercicio 1: Suma de dígitos</h2>
+
+  <input type="number" id="numero" placeholder="Ingrese un número">
+  <button onclick="sumarDigitos()">Calcular</button>
+
+  <p id="resultado"></p>
+
+<script>
+  function sumarDigitos() {
+    let num = parseInt(document.getElementById("numero").value);
+
+    if (isNaN(num) || num < 0) {
+      document.getElementById("resultado").innerText = "INGRESE UN NUMERO VALIDO";
+      return;
+    }
+
+    let digitos = [];
+    let suma = 0;
+
+    while (num > 0) {
+      let d = num % 10;
+      digitos.push(d); 
+      num = Math.floor(num / 10);
+    }
+
+    for (let i = 0; i < digitos.length; i++) {
+      suma += digitos[i];
+    }
+
+    document.getElementById("resultado").innerText =
+      "Dígitos: " + digitos.join(", ") + " | Suma: " + suma;
+  }
+</script>
+
+
+  <hr>
+
+
+  <!-- ================= EJERCICIO 2 ================= -->
+  <h2>Ejercicio 2: Lista dinámica</h2>
+
+  <input type="text" id="entrada" placeholder="Ingrese texto">
+  <button onclick="agregar()">Agregar</button>
+
+  <ol id="lista"></ol>
+
+  <script>
+    let arreglo = [];
+
+    function agregar() {
+      let input = document.getElementById("entrada");
+      let valor = input.value.trim();
+
+      if (valor === "") return;
+
+      arreglo.push(valor);
+
+      let lista = document.getElementById("lista");
+      lista.innerHTML = "";
+
+      for (let i = 0; i < arreglo.length; i++) {
+        let li = document.createElement("li");
+        li.textContent = arreglo[i];
+        lista.appendChild(li);
+      }
+
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
